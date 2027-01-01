@@ -1,0 +1,19 @@
+name: Windows
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  extension:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test tests/core.test.mjs
+      - name: Install tools and Chrome for Testing
+        shell: powershell
+        run: .\setup\install.ps1 -NoLaunch
+      - run: npm install --no-save --ignore-scripts playwright-core@1.56.1
+      - run: node tests/windows.cjs
