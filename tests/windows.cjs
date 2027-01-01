@@ -31,7 +31,7 @@ async function check() {
     args.splice(-2,2,'--enable-file-urls','--load-info-json',join(folder,msg.id+'.json'));
     child = spawn(binary`));
   const context = await chromium.launchPersistentContext(join(temp,'profile'),{
-    headless:true, executablePath:join(base,'chrome-win64','chrome.exe'),
+    ignoreDefaultArgs:['--disable-extensions'], headless:true, executablePath:join(base,'chrome-win64','chrome.exe'),
     args:['--load-extension='+join(base,'extension')]
   });
   try {
