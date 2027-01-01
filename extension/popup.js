@@ -92,6 +92,8 @@ render(saved.queue || []);
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === 'local' && changes.queue) render(changes.queue.newValue || []);
 });
+links.disabled = false;
+$('#start').disabled = false;
 native('ping');
 
 links.oninput = changed;

@@ -38,11 +38,20 @@ async function check() {
     const page = await context.newPage();
     page.on('pageerror', console.error);
     await page.goto('chrome-extension://mcleddebpabenkjckhpcdmmofailbacc/popup.html');
+    page.on('console', msg => console.log(msg.text()));
+    await page.waitForSelector('#links:enabled');
+    const response = await page.evaluate(() => chrome.runtime.sendNativeMessage('com.hemregulen.sesal', {type:'ping'}));
+    assert.equal(response.type, 'ready');
     await page.fill('#links',ids.map(id=>'https://youtu.be/'+id).join('\n'));
+    assert.equal(await page.locator('#count').innerText(), '2 video');
     await page.click('#start');
     try {
-      await page.waitForFunction(()=>document.querySelectorAll('.done').length===2, null, { timeout:60000 });
-    } finally { console.log(await page.locator('body').innerText()); }
+      await page.waitForFunction(()=>document.querySelectorAll('.done').length===2 || document.querySelector('.error'), null, { timeout:60000 });
+    } finally {
+      console.log(await page.locator('body').innerText());
+      console.log(await page.evaluate(()=>chrome.storage.local.get(null)));
+    }
+    assert.equal(await page.locator('.done').count(), 2);
     for (const filename of await page.locator('.done b').allTextContents()) {
       const info = execFileSync(join(tools,'ffprobe.exe'),['-v','error','-show_streams','-of','json',join(temp,filename)]);
       const audio = JSON.parse(info).streams[0];

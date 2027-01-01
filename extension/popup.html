@@ -38,7 +38,7 @@
       <button id="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Sekmeyi ekle</button>
     </div>
     <div class="entry">
-      <textarea rows="3" id="links" spellcheck="false" maxlength="50000" placeholder="YouTube bağlantılarını buraya yapıştır.&#10;Her satıra bir video ekleyebilirsin."></textarea>
+      <textarea disabled rows="3" id="links" spellcheck="false" maxlength="50000" placeholder="YouTube bağlantılarını buraya yapıştır.&#10;Her satıra bir video ekleyebilirsin."></textarea>
       <div class="row">
         <span id="count" aria-live="polite">0 video</span>
         <button hidden id="reset">Sil</button>
@@ -52,7 +52,7 @@
         <button aria-pressed="false">320</button>
       </div>
     </div>
-    <button id="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span>MP3 olarak indir</span></button>
+    <button disabled id="start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></svg><span>MP3 olarak indir</span></button>
     <p role="alert" id="notice" hidden></p>
   </section>
   <footer>
