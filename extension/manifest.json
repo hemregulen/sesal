@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "SesAl • YouTube MP3",
+  "version": "1.0.0",
+  "description": "YouTube video bağlantılarını sıraya ekle, seçtiğin ses kalitesinde MP3 olarak kaydet.",
+  "minimum_chrome_version": "110",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1mskPqeeuWwENjOaNoomlzR5YZFYHhKzuSKYRBTBGmc9meniiI3er/47RllQpaPjWZemXN6jC66bMDOEKy1Xhisf7IjjYVxMoLPUyUuGRvlECJMvlPzU+aExQezOZnmxb+6KLCKUz0QviIZdDWVET60ECP4GpaZQFIl3KaVzyb4Fhv/febQO03OAMtSX4uxEwX2tJSUfutVYpHX54jZ3U6Ei0sFHPWqYFWkvpz57PhhZNtednqTidgQpUzikiLRG8oXBKR/xuUq3Yzqm8IJJay1IwCrNZMBOzApLmhPn8VZT1htWZdit/MEhDds50wTzdgfLSoR2fAspOW8x5G7LlQIDAQAB",
+  "permissions": ["activeTab", "nativeMessaging", "storage"],
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "action": { "default_title": "SesAl", "default_popup": "popup.html" },
+  "icons": { "16": "16.png", "32": "32.png", "48": "48.png", "128": "128.png" }
+}
